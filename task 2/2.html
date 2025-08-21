@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Season Finder</title>
+<link rel="stylesheet" href="./css/2.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Find the Season</h1>
+    <input type="number" id="month" placeholder="Enter month number (1-12)">
+    <br>
+    <button onclick="findSeason()">Check Season</button>
+    <p id="result"></p>
+</div>
+
+<script>
+function findSeason() {
+    let month = parseInt(document.getElementById("month").value);
+    let season = "";
+
+    switch (true) {
+        case (month >= 1 && month <= 4):
+            season = "Winter";
+            break;
+        case (month >= 5 && month <= 8):
+            season = "Summer";
+            break;
+        case (month >= 9 && month <= 12):
+            season = "Monsoon";
+            break;
+        default:
+            season = "Invalid season";
+    }
+
+    document.getElementById("result").innerText = season;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age Group Classifier</title>
+<link rel="stylesheet" href="./css/4.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Age Group Classifier</h1>
+    <input type="number" id="age" placeholder="Enter your age">
+    <br>
+    <button onclick="classifyAge()">Classify</button>
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function classifyAge() {
+    let age = document.getElementById("age").value;
+    let result = document.getElementById("result");
+
+    if (age === "" || age < 0) {
+        result.style.color = "#ff4d4d";
+        result.innerText = "⚠ Please enter a valid age.";
+    } 
+    else if (age <= 12) {
+        result.style.color = "#ffdd57";
+        result.innerText = "Child";
+    } 
+    else if (age <= 19) {
+        result.style.color = "#00ffb3";
+        result.innerText = "Teenager";
+    } 
+    else if (age <= 35) {
+        result.style.color = "#00c6ff";
+        result.innerText = "Young Adult";
+    } 
+    else if (age <= 59) {
+        result.style.color = "#ff9933";
+        result.innerText = "Adult";
+    } 
+    else {
+        result.style.color = "#d4af37";
+        result.innerText = "Senior Citizen";
+    }
+}
+</script>
+
+</body>
+</html>

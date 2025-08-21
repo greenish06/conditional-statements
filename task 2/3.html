@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voting Eligibility Checker</title>
+<link rel="stylesheet" href="./css/3.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Voting Eligibility</h1>
+    <input type="number" id="age" placeholder="Enter your age">
+    <br>
+    <button onclick="checkEligibility()">Check</button>
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function checkEligibility() {
+    let age = document.getElementById("age").value;
+    let result = document.getElementById("result");
+
+    if (age === "" || age < 0) {
+        result.style.color = "#ff4d4d";
+        result.innerText = "Please enter a valid age.";
+    } else if (age >= 18) {
+        result.style.color = "#00ffb3";
+        result.innerText = " You are eligible to vote!";
+    } else {
+        result.style.color = "#ffdd57";
+        result.innerText = " You are not eligible to vote.";
+    }
+}
+</script>
+
+</body>
+</html>
